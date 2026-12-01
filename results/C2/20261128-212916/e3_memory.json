@@ -1,0 +1,54 @@
+{
+  "config": {
+    "max_cache_texts": 50,
+    "seed": 42
+  },
+  "data": {
+    "n_long_texts_loaded": 2,
+    "phases": [
+      {
+        "delta_vs_vendor_mb": 83.0,
+        "name": "idle",
+        "pct_total_ram": 6.83,
+        "rss_mb": 1083.0,
+        "vendor_reference_mb": 1000.0
+      },
+      {
+        "delta_vs_vendor_mb": null,
+        "name": "first_long_request",
+        "pct_total_ram": 8.06,
+        "rss_mb": 1278.4,
+        "vendor_reference_mb": null
+      },
+      {
+        "delta_vs_vendor_mb": -101.8,
+        "name": "cache_full",
+        "pct_total_ram": 8.19,
+        "rss_mb": 1298.2,
+        "vendor_reference_mb": 1400.0
+      },
+      {
+        "delta_vs_vendor_mb": null,
+        "name": "peak",
+        "pct_total_ram": 8.19,
+        "rss_mb": 1298.2,
+        "vendor_reference_mb": null
+      }
+    ],
+    "ram_free_gb_after": 9.85,
+    "ram_free_gb_before": 9.83,
+    "ram_total_gb": 15.5
+  },
+  "experiment": "e3_memory",
+  "finished_utc": "2026-11-28T21:57:14.874293Z",
+  "jev": {
+    "binary_version": null,
+    "model_sha256": null,
+    "variant": "openvino_int8"
+  },
+  "machine_id": "C2",
+  "run_id": "20261128-212916",
+  "schema_version": "1.0",
+  "seed": 42,
+  "started_utc": "2026-11-28T21:57:07.469611Z"
+}

@@ -1,0 +1,122 @@
+{
+  "config": {
+    "reference": "openvino_int8",
+    "seed": 42,
+    "timeout_s": 30.0,
+    "variants": [
+      "openvino_int8"
+    ]
+  },
+  "data": {
+    "comparisons": [],
+    "determinism": null,
+    "reference": "openvino_int8",
+    "variants": [
+      {
+        "accuracy": 0.875,
+        "accuracy_ci95": [
+          0.5291,
+          0.9776
+        ],
+        "by_category": {
+          "computation": {
+            "accuracy": 0.75,
+            "accuracy_ci95": [
+              0.3006,
+              0.9544
+            ],
+            "n": 4
+          },
+          "stated_fact": {
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              0.5101,
+              1.0
+            ],
+            "n": 4
+          }
+        },
+        "n": 8,
+        "predictions": [
+          {
+            "category": "stated_fact",
+            "correct": true,
+            "elapsed_ms": 866.358,
+            "id": "q-0001",
+            "p_yes": 0.9827743118770005,
+            "pred": true
+          },
+          {
+            "category": "stated_fact",
+            "correct": true,
+            "elapsed_ms": 113.65,
+            "id": "q-0002",
+            "p_yes": 0.990930206351898,
+            "pred": true
+          },
+          {
+            "category": "stated_fact",
+            "correct": true,
+            "elapsed_ms": 528.653,
+            "id": "q-0003",
+            "p_yes": 0.0049193491241366636,
+            "pred": false
+          },
+          {
+            "category": "stated_fact",
+            "correct": true,
+            "elapsed_ms": 1762.976,
+            "id": "q-0004",
+            "p_yes": 0.9826124450538802,
+            "pred": true
+          },
+          {
+            "category": "computation",
+            "correct": true,
+            "elapsed_ms": 170.751,
+            "id": "q-0005",
+            "p_yes": 0.3011691464314806,
+            "pred": false
+          },
+          {
+            "category": "computation",
+            "correct": true,
+            "elapsed_ms": 184.806,
+            "id": "q-0006",
+            "p_yes": 0.9644350329074266,
+            "pred": true
+          },
+          {
+            "category": "computation",
+            "correct": true,
+            "elapsed_ms": 186.416,
+            "id": "q-0007",
+            "p_yes": 0.9969905451293163,
+            "pred": true
+          },
+          {
+            "category": "computation",
+            "correct": false,
+            "elapsed_ms": 1813.53,
+            "id": "q-0008",
+            "p_yes": 0.6874454523342772,
+            "pred": true
+          }
+        ],
+        "variant": "openvino_int8"
+      }
+    ]
+  },
+  "experiment": "e4_accuracy",
+  "finished_utc": "2026-11-28T21:57:24.680082Z",
+  "jev": {
+    "binary_version": null,
+    "model_sha256": null,
+    "variant": "openvino_int8"
+  },
+  "machine_id": "C2",
+  "run_id": "20261128-212916",
+  "schema_version": "1.0",
+  "seed": 42,
+  "started_utc": "2026-11-28T21:57:14.880147Z"
+}
