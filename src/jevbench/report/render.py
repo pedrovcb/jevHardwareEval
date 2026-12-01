@@ -70,15 +70,20 @@ def _header(summary: dict, machine: dict) -> str:
 
 
 def _run_sheet(run: dict, summary: dict) -> str:
-    experiment = run.get("e1_compat") or run.get("e2_latency") or run.get("e3_memory")
-    started = experiment["started_utc"] if experiment else "n/d"
-    finished = experiment["finished_utc"] if experiment else "n/d"
+    experiments = [
+        run[name]
+        for name in ("e1_compat", "e2_latency", "e3_memory", "e4_accuracy")
+        if run.get(name)
+    ]
+    experiment = experiments[0] if experiments else None
+    started = min(item["started_utc"] for item in experiments) if experiments else "n/d"
+    finished = max(item["finished_utc"] for item in experiments) if experiments else "n/d"
     jev = experiment["jev"] if experiment else {}
     rows = [
         ["run_id", summary["run_id"]],
         ["início → fim (UTC)", f"{started} → {finished}"],
         ["variante", jev.get("variant", "n/d")],
-        ["modelo (sha256)", (jev.get("model_sha256") or "n/d")[:12]],
+        ["modelo (fingerprint)", (jev.get("model_sha256") or "n/d")[:12]],
         ["seed", experiment.get("seed", "n/d") if experiment else "n/d"],
         [
             "status",
@@ -138,13 +143,15 @@ def _e1(e1: dict | None) -> str:
     if e1 is None:
         return "## 2. E1 — Compatibilidade\n\nnão coletado."
     data = e1["data"]
+    health = data.get("health") or {}
+    model_fingerprint = health.get("fingerprint") or health.get("model_sha256") or "n/d"
     rows = [
         ["Status", data.get("status")],
         ["Estágio da falha", data.get("failure_stage") or "—"],
         ["Erro", data.get("error") or "—"],
         ["Inicialização", f"{_fmt(data.get('startup_s'), 3)} s"],
         ["RSS ocioso", f"{_fmt(data.get('rss_idle_mb'))} MB"],
-        ["Modelo (/health)", ((data.get("health") or {}).get("model_sha256") or "n/d")[:12]],
+        ["Modelo (/health)", model_fingerprint[:12]],
     ]
     return "## 2. E1 — Compatibilidade\n\n" + _table(["Campo", "Valor"], rows)
 
@@ -293,9 +300,13 @@ def _accuracy(e4: dict | None) -> str:
                 _fmt(item.get("p_value"), 3),
             ]
         )
-    comparison_table = _table(
-        ["A", "B", "Dif. média |P(sim)|", "Perda (p.p.)", "McNemar p"],
-        comparisons,
+    comparison_table = (
+        _table(
+            ["A", "B", "Dif. média |P(sim)|", "Perda (p.p.)", "McNemar p"],
+            comparisons,
+        )
+        if comparisons
+        else "_Nenhuma comparação: apenas uma variante de quantização foi medida._"
     )
     determinism = e4["data"].get("determinism")
     deterministic = "não verificado"

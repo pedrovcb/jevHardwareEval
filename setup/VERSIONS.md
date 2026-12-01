@@ -5,12 +5,16 @@ os valores do release usado e congele-os até o fim da coleta.
 
 | Item | Valor | Observação |
 | --- | --- | --- |
-| Versão do binário | TBD | tag do release do Jev |
-| Arquivo Linux | TBD | nome do asset `.zip` |
-| Arquivo Windows | TBD | nome do asset `.zip` |
-| SHA-256 do modelo | TBD | conferir em `/health` |
-| Versão do OpenVINO | TBD | se aplicável |
-| Data de congelamento | TBD | data da coleta de referência |
+| Versão do binário | jevos-v5 | tag do release do Jev |
+| Arquivo Linux | jev-linux-x64.tar.gz | asset `.tar.gz` |
+| Arquivo Windows | jev-windows-x64.zip | asset `.zip` |
+| SHA-256 do zip do modelo | 0a1159c31b9c2abc484af9c866cdcfe5279fdf592b368636625c5a795f970acc | `jevos-v5-openvino-int8.zip` |
+| Fingerprint do modelo (/health) | d6c9958f24d8c5aa698625ae743cf93fadb22eba84ef7dde7580b7558e8bc94b | campo `fingerprint` |
+| Versão do OpenVINO | 2026.4.0 (2026.4.0-22959-99c81491cc3-releases/2026/4) | campo `engine` do `/health` |
+| Data de congelamento | 2026-11-28 | data da coleta de referência |
+
+Os hashes de download estão em `setup/checksums.txt`, copiados do
+`SHA256SUMS.txt` publicado no release.
 
 ## Procedimento
 

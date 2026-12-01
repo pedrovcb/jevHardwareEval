@@ -38,7 +38,7 @@ def test_e1_success(monkeypatch):
     result = e1_compat.run_e1(
         "C1",
         "jev",
-        start_fn=lambda *_a: (FakeProc(), {"status": "ok", "model_sha256": "abc"}),
+        start_fn=lambda *_a: (FakeProc(), {"status": "ready", "fingerprint": "abc"}),
         client_cls=FakeClient,
         stop_fn=lambda _p: None,
     )

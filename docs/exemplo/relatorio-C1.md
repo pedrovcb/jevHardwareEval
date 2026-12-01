@@ -15,7 +15,7 @@
 | run_id | 20261124-190000 |
 | início → fim (UTC) | 2026-11-24T19:00:00Z → 2026-11-24T19:31:12Z |
 | variante | openvino_int8 |
-| modelo (sha256) | abc123 |
+| modelo (fingerprint) | abc123 |
 | seed | 42 |
 | status | ok |
 

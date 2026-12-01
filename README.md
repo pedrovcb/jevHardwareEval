@@ -132,14 +132,17 @@ Preencha primeiro `setup/VERSIONS.md` e `setup/checksums.txt`:
 Depois:
 
 ```bash
-export JEV_VERSION=<tag-do-release>
-export JEV_ASSET=jev-linux-x86_64.zip
+export JEV_VERSION=jevos-v5
+export JEV_ASSET=jev-linux-x64.tar.gz
+export JEV_MODEL_ASSET=jevos-v5-openvino-int8.zip
 make jev
 export PATH="$PWD/bin:$PATH"
 ```
 
 O script é idempotente: se `bin/jev` já existe, ele não baixa de novo. Use
-`JEV_FORCE=1 make jev` para reinstalar.
+`JEV_FORCE=1 make jev` para reinstalar. O modelo é extraído em `bin/model/`,
+que é o diretório padrão ao lado do binário; para mantê-lo em outro lugar,
+informe `--model-dir` na execução.
 
 Se o modelo não estiver ao lado do binário, informe o diretório na execução com
 `--model-dir`.
@@ -366,11 +369,14 @@ Limitações conhecidas:
 Status do repositório:
 
 - E1–E4, CLI, relatórios, comparação e análise: implementados.
-- Coleta real: pendente; `results/` está vazio.
-- `setup/VERSIONS.md` e `setup/checksums.txt`: ainda com `TBD`/placeholders.
+- Coleta real: C2 coletada em 2026-11-28
+  (`results/C2/20261128-212916/`); C1 ainda pendente.
+- `setup/VERSIONS.md` e `setup/checksums.txt`: preenchidos para o release
+  `jevos-v5`.
 - Dataset: lote semente de 8 perguntas; expansão para ~100, dupla rotulagem e
   kappa estão pendentes.
-- Seleção da variante de quantização: `[VERIFICAR]` em `docs/divergencias.md`.
+- Seleção da variante de quantização: resolvida para OpenVINO; paridade com
+  GGUF continua pendente (veja `docs/divergencias.md`).
 
 ## Documentação
 

@@ -26,7 +26,20 @@ def select_variant(name: str) -> dict:
 
 
 def variant_model_dir(base_dir: str | Path, name: str) -> Path:
-    return Path(base_dir) / select_variant(name)["model_subdir"]
+    """Return the model folder for a variant.
+
+    The OpenVINO release extracts its files at the root of the model folder,
+    while the GGUF variants live in per-variant subfolders.  A missing GGUF
+    folder is an error: silently measuring another variant would be worse.
+    """
+    base = Path(base_dir)
+    subdir = select_variant(name)["model_subdir"]
+    candidate = base / subdir
+    if candidate.is_dir():
+        return candidate
+    if name == "openvino_int8":
+        return base
+    raise FileNotFoundError(f"model folder for variant {name} not found: {candidate}")
 
 
 def load_questions(path: str | Path) -> list[dict]:
@@ -47,14 +60,9 @@ def load_texts_by_ref(data_dir: str | Path) -> dict[str, str]:
 
 def extract_p_yes(payload: dict) -> float:
     """Read P(yes) from a Jev response, isolating the [VERIFICAR] format."""
-    if payload.get("questions"):
-        first = payload["questions"][0]
-        if isinstance(first, dict) and "p_yes" in first:
-            return float(first["p_yes"])
-    for key in ("p_yes", "probability", "score"):
-        if key in payload:
-            return float(payload[key])
-    raise KeyError(f"could not find P(yes) in response keys: {sorted(payload)}")
+    from jevbench.client import extract_noul
+
+    return extract_noul(payload, "q0")
 
 
 def collect_predictions(client, texts: dict[str, str], questions: list[dict]) -> list[dict]:
@@ -180,7 +188,7 @@ def run_e4(
     data_dir,
     model_dir: str | None = None,
     variants: list[str] | None = None,
-    reference: str = DEFAULT_REFERENCE,
+    reference: str | None = DEFAULT_REFERENCE,
     port: int = 8017,
     seed: int = 42,
     timeout: float = 30.0,
@@ -204,8 +212,11 @@ def run_e4(
     questions = load_questions(Path(data_dir) / "questions.jsonl")
     texts = load_texts_by_ref(data_dir)
     names = variants or list(VARIANTS)
+    if not names:
+        raise ValueError("at least one variant is required")
+    reference = reference or names[0]
     if reference not in names:
-        raise ValueError(f"reference variant {reference} is not in {names}")
+        reference = names[0]
 
     variant_results = []
     for name in names:

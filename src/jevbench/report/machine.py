@@ -7,6 +7,8 @@ from pathlib import Path
 from jevbench.report.render import VERDICT_ICON, _fmt, _table
 from jevbench.report.summary import build_summary
 
+VERDICT_TEXT = {"pass": "viável", "fail": "não viável", "unknown": "inconclusivo"}
+
 
 def _latest(runs: list[Path]) -> Path:
     return sorted(runs)[-1]
@@ -44,7 +46,7 @@ def build_machine_report(machine_dir: str | Path) -> str:
         f"# {summary['machine_id']} — relatório consolidado"
         + chr(10) * 2
         + f"Última execução: `{latest.name}`. "
-        + f"Veredito: {VERDICT_ICON.get(overall, '⚠️')} {overall}."
+        + f"Veredito: {VERDICT_ICON.get(overall, '⚠️')} {VERDICT_TEXT.get(overall, 'inconclusivo')}."
     )
     headline = _table(
         ["Métrica", "Valor"],

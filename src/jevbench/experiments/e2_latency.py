@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -46,7 +47,10 @@ THROUGHPUT_S = 60.0
 
 def make_questions(n: int) -> list[dict[str, str]]:
     return [
-        {"type": "yesno", "text": f"Is statement {index + 1} supported by the text?"}
+        {
+            "type": "noul",
+            "instructions": f"Is statement {index + 1} supported by the text?",
+        }
         for index in range(n)
     ]
 
@@ -66,8 +70,6 @@ def choose_text(texts: list[str], index: int, cache_mode: str) -> str:
 
 
 def load_texts(data_dir, text_size: str) -> list[str]:
-    from pathlib import Path
-
     paths = sorted(Path(data_dir, "texts").glob(f"{text_size}_*.txt"))
     if not paths:
         raise FileNotFoundError(f"no {text_size} texts under {data_dir}")
@@ -189,7 +191,10 @@ def run_e2(
     data = {
         "scenarios": results,
         "texts": {
-            size: [path.name for path in sorted((data_dir / "texts").glob(f"{size}_*.txt"))]
+            size: [
+                path.name
+                for path in sorted((Path(data_dir) / "texts").glob(f"{size}_*.txt"))
+            ]
             for size in ("short", "long")
         },
     }

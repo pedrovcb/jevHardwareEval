@@ -29,12 +29,18 @@ def predictions(correctness, p_values=None, category="stated_fact"):
 
 def test_variants_are_known_and_model_dir_is_derived(tmp_path):
     assert set(VARIANTS) == {"openvino_int8", "gguf_q8_0", "gguf_q4_k_m"}
+    (tmp_path / "gguf-q8_0").mkdir()
     assert variant_model_dir(tmp_path, "gguf_q8_0") == tmp_path / "gguf-q8_0"
+    # The OpenVINO release extracts its files at the model folder's root.
+    assert variant_model_dir(tmp_path, "openvino_int8") == tmp_path
+    with pytest.raises(FileNotFoundError):
+        variant_model_dir(tmp_path, "gguf_q4_k_m")
     with pytest.raises(ValueError):
         select_variant("nope")
 
 
 def test_extract_p_yes_accepts_known_shapes():
+    assert extract_p_yes({"answers": {"q0": {"type": "noul", "noul": 0.8}}}) == 0.8
     assert extract_p_yes({"questions": [{"p_yes": 0.8}]}) == 0.8
     assert extract_p_yes({"p_yes": 0.2}) == 0.2
     with pytest.raises(KeyError):

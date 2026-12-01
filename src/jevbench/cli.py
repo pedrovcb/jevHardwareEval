@@ -41,6 +41,8 @@ def build_parser() -> argparse.ArgumentParser:
         experiment.add_argument("--model-dir", default=None)
         experiment.add_argument("--port", type=int, default=8017)
         experiment.add_argument("--seed", type=int, default=42)
+        experiment.add_argument("--variants", nargs="+", default=None)
+        experiment.add_argument("--reference", default=None)
     return parser
 
 
@@ -68,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
             args.data_dir,
             results_dir=args.results_dir,
             model_dir=args.model_dir,
+            variants=args.variants,
+            reference=args.reference,
             seed=args.seed,
         )
         print(out)
@@ -223,6 +227,8 @@ def cmd_experiment(args: argparse.Namespace) -> int:
             args.binary,
             args.data_dir,
             model_dir=args.model_dir,
+            variants=args.variants,
+            reference=args.reference,
             port=args.port,
             seed=args.seed,
             run_id=run_id,

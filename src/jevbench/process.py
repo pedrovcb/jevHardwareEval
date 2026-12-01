@@ -27,6 +27,22 @@ def wait_for_health(base_url: str, timeout: float = 120.0) -> dict:
     raise HealthCheckError(f"server did not become healthy in {timeout}s: {last_error}")
 
 
+def server_command(
+    binary: str | Path,
+    model_dir: str | Path | None = None,
+    threads: int | None = None,
+    port: int = 8017,
+) -> list[str]:
+    """Build the ``jev serve`` invocation used by the experiments."""
+    command = [str(binary), "serve"]
+    if model_dir is not None:
+        command += ["--model-dir", str(model_dir)]
+    if threads is not None:
+        command += ["--threads", str(threads)]
+    command += ["--port", str(port)]
+    return command
+
+
 def start_server(
     binary: str | Path,
     model_dir: str | Path | None = None,
@@ -34,12 +50,7 @@ def start_server(
     port: int = 8017,
     timeout: float = 120.0,
 ) -> tuple[subprocess.Popen, dict]:
-    command = [str(binary)]
-    if model_dir is not None:
-        command += ["--model-dir", str(model_dir)]
-    if threads is not None:
-        command += ["--threads", str(threads)]
-    command += ["--port", str(port)]
+    command = server_command(binary, model_dir, threads, port)
     proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         health = wait_for_health(f"http://127.0.0.1:{port}", timeout=timeout)

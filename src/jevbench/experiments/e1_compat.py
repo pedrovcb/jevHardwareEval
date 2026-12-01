@@ -86,13 +86,14 @@ def run_e1(
         if proc is not None:
             stop_fn(proc)
 
-    jev = _jev((data["health"] or {}).get("model_sha256"))
+    jev = _jev(data["health"])
     return make_envelope("e1_compat", machine_id, run_id, seed, config, jev, started_utc, data)
 
 
-def _jev(model_sha256: str | None) -> dict:
+def _jev(health: dict | None) -> dict:
+    health = health or {}
     return {
         "binary_version": None,
-        "model_sha256": model_sha256,
+        "model_sha256": health.get("fingerprint") or health.get("model_sha256"),
         "variant": "openvino_int8",
     }
